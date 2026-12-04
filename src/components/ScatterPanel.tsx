@@ -76,7 +76,7 @@ export function ScatterChart({ report, selectedId, onSelect }: ScatterProps): Re
       <svg
         className="chart"
         viewBox={`0 0 ${W} ${H}`}
-        style={{ minWidth: 520 }}
+        style={{ minWidth: 500 }}
         role="group"
         aria-label="Volume–liquidity scatter chart. Each bubble is a token; use Tab to move between tokens and Enter to select."
       >
@@ -115,11 +115,11 @@ export function ScatterChart({ report, selectedId, onSelect }: ScatterProps): Re
 
           {/* thresholds */}
           <line x1={0} x2={PW} y1={spikeY} y2={spikeY} stroke="#ffb547" strokeDasharray="5 5" opacity={0.7} />
-          <text className="scatter__tick" x={PW - 4} y={spikeY - 5} textAnchor="end" style={{ fill: '#ffb547' }}>
+          <text className="scatter__tick" x={6} y={spikeY + 13} style={{ fill: '#ffb547' }}>
             spike z = +{SCORING.anomaly.spikeZ}σ
           </text>
           <line x1={thinX} x2={thinX} y1={0} y2={PH} stroke="#ff5c7a" strokeDasharray="5 5" opacity={0.55} />
-          <text className="scatter__tick" x={thinX + 5} y={PH - 28} style={{ fill: '#ff8fa5' }}>
+          <text className="scatter__tick" x={thinX + 6} y={14} style={{ fill: '#ff8fa5' }}>
             thin book &lt; 0.5%
           </text>
 
@@ -209,6 +209,7 @@ export function ScatterPanel({ report, selected, onSelect }: { report: AgentRepo
       title="Volume–Liquidity Scatter"
       sub="Where volume is surging relative to depth. Spikes on thin books (top-left) are traps; spikes backed by depth (top-right) are the setups the agent hunts."
     >
+      <p className="scatter__hint">Swipe the chart sideways to see the full range →</p>
       <ScatterChart report={report} selectedId={selected.id} onSelect={onSelect} />
       <div className="legend" style={{ marginTop: 6 }}>
         {LEGEND.map((a) => (
@@ -217,6 +218,20 @@ export function ScatterPanel({ report, selected, onSelect }: { report: AgentRepo
           </span>
         ))}
         <span className="dim">bubble area ∝ market cap</span>
+      </div>
+      <div className="zones">
+        <div className="zone" style={{ ['--c' as string]: '#ff8fa5' }}>
+          <b>THIN-BOOK TRAP</b>
+          Volume spikes but depth is under 0.5% of FDV — price impact is brutal on the way in and worse on the way out.
+        </div>
+        <div className="zone" style={{ ['--c' as string]: '#5df5b4' }}>
+          <b>DEPTH-BACKED SPIKE</b>
+          Volume expansion that liquidity can absorb. The only zone the agent will build positions from.
+        </div>
+        <div className="zone" style={{ ['--c' as string]: '#8cc4ff' }}>
+          <b>DORMANT</b>
+          Volume well below its own baseline. On a thin book this is an exit problem, not an opportunity.
+        </div>
       </div>
     </Panel>
   )

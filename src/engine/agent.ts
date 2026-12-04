@@ -981,7 +981,8 @@ export function buildPortfolioBrief(
   let headline: string
   if (acc.length > 0) {
     headline = `${plural(acc.length, 'accumulation setup')} led by ${acc[0]?.symbol ?? '—'}`
-    if (trapped.length) headline += ` · ${plural(trapped.length, 'thin-book trap')} flagged`
+    // non-breaking space keeps the separator glued to the previous word when the headline wraps
+    if (trapped.length) headline += `\u00a0· ${plural(trapped.length, 'thin-book trap')} flagged`
   } else if (assessments.length > 0 && avoid.length + reduce.length >= assessments.length / 2) {
     headline = `Defensive stance — ${avoid.length + reduce.length} of ${assessments.length} tokens breach the risk ceiling`
   } else if (telemetry.chainScore < SCORING.onchain.congestionScore && watch.length > 0) {

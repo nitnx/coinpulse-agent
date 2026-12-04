@@ -57,7 +57,6 @@ export function Leaderboard({ report, selectedId, onSelect }: { report: AgentRep
             <th scope="col" className="r">Vol z</th>
             <th scope="col">Regime</th>
             <th scope="col" className="r">24h</th>
-            <th scope="col" className="r">Conf</th>
           </tr>
         </thead>
         <tbody>
@@ -91,7 +90,6 @@ export function Leaderboard({ report, selectedId, onSelect }: { report: AgentRep
               </td>
               <td className="dim">{a.volatility.regime}</td>
               <td className={`r num ${(a.change24hPct ?? 0) >= 0 ? 'pos' : 'neg'}`}>{fmtPct(a.change24hPct, 1, true)}</td>
-              <td className="r num dim">{Math.round(a.confidence * 100)}%</td>
             </tr>
           ))}
         </tbody>

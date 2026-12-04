@@ -35,14 +35,15 @@ export default function App(): ReactNode {
               <ScatterPanel report={report} selected={selected} onSelect={s.select} />
             </div>
 
-            <div className="grid grid--table">
-              <Leaderboard report={report} selectedId={selected.id} onSelect={s.select} />
-              <ActionCard a={selected} />
-            </div>
-
-            <div className="grid grid--trace">
-              <TraceTimeline a={selected} />
-              <TelemetryPanel t={report.telemetry} />
+            <div className="grid grid--main">
+              <div className="stack">
+                <Leaderboard report={report} selectedId={selected.id} onSelect={s.select} />
+                <TraceTimeline a={selected} />
+              </div>
+              <div className="stack">
+                <ActionCard a={selected} />
+                <TelemetryPanel t={report.telemetry} />
+              </div>
             </div>
           </>
         ) : (

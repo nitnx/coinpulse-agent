@@ -19,6 +19,19 @@ const TONE_COLOR: Record<string, string> = {
   overheated: '#ff5c7a',
 }
 
+/** Renders a token headline with its ticker emphasised, e.g. "Stay out of **WLRS**". */
+function Headline({ text, symbol }: { text: string; symbol: string }): ReactNode {
+  const at = text.indexOf(symbol)
+  if (at < 0) return <>{text}</>
+  return (
+    <>
+      {text.slice(0, at)}
+      <b>{symbol}</b>
+      {text.slice(at + symbol.length)}
+    </>
+  )
+}
+
 export function BriefHero({ report }: { report: AgentReport }): ReactNode {
   const { brief, cohort, telemetry, dataset } = report
   const [status, setStatus] = useState('')
@@ -62,7 +75,7 @@ export function BriefHero({ report }: { report: AgentReport }): ReactNode {
               <li key={a.id}>
                 <ActionPill action={a.action} />
                 <span>
-                  <b>{a.symbol}</b> — {a.brief.headline.replace(a.symbol, '').trim() || a.brief.headline}
+                  <Headline text={a.brief.headline} symbol={a.symbol} />
                   <span className="dim num">
                     {' '}
                     · {a.brief.sizePctOfSleeve > 0 ? `≤${a.brief.sizePctOfSleeve}% sleeve · ` : ''}stop −{a.brief.stopPct}% · RA {a.riskAdjustedScore}
