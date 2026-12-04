@@ -21,9 +21,8 @@ export function AttributionBadge({ live }: { live: boolean }): ReactNode {
         <Icon name="gecko" size={15} />
       </span>
       <span>
-        <span className="long">Powered by </span>
-        <strong>CoinGecko API</strong>
-      </span>
+        <span className="long">Powered by</span> <strong>CoinGecko API</strong>
+      </span>{' '}
       <em className={live ? 'is-live' : ''}>{live ? 'LIVE' : 'SNAPSHOT'}</em>
     </a>
   )

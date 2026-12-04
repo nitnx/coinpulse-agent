@@ -1597,3 +1597,8 @@ table.board {
     scroll-behavior: auto !important;
   }
 }
+
+/* flush panel body: lets a panel host a full-bleed strip (token picker) above its padded content */
+.panel__body--flush {
+  padding: 0;
+}

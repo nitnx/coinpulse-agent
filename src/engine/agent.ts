@@ -986,8 +986,10 @@ export function buildPortfolioBrief(
     headline = `Defensive stance — ${avoid.length + reduce.length} of ${assessments.length} tokens breach the risk ceiling`
   } else if (telemetry.chainScore < SCORING.onchain.congestionScore && watch.length > 0) {
     headline = `Entries gated — Solana execution ${telemetry.chainScore}/100 · ${plural(watch.length, 'token')} on watch, ${avoid.length + reduce.length} flagged`
-  } else {
+  } else if (watch.length > 0) {
     headline = `No clean entries — ${plural(watch.length, 'token')} on watch`
+  } else {
+    headline = `No actionable setups — quiet tape across ${plural(assessments.length, 'token')}`
   }
 
   const summary =
